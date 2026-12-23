@@ -1,0 +1,6 @@
+{
+  "name": "Vidyalaya - Nepal School Management System",
+  "description": "Comprehensive school management platform for Nepal featuring Bikram Sambat (BS) calendar, dual language support (English & Nepali), role-based portals, examination and fee management, and Google Sheets synchronization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

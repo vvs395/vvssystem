@@ -1,0 +1,2226 @@
+PROJECT: FULL WEB-BASED SCHOOL MANAGEMENT SYSTEM FOR NEPAL
+
+Act as a senior full-stack software engineer, UI/UX designer, database architect, and school administration management expert.
+
+Build a complete, production-oriented, responsive, web-based School Management System for a school in Nepal.
+
+The application must be functional, secure, easy to use, and suitable for daily operation by school administrators, teachers, accountants, students, and parents.
+
+Do not build only a demo, landing page, static dashboard, or UI prototype. Implement working features, real data storage, forms, search, filtering, editing, deletion, reports, and integrations.
+
+Every button, form, menu, table, and dashboard component must perform its intended function.
+
+==================================================
+
+PROJECT OBJECTIVES
+==================================================
+
+Create a centralized school management platform with the following capabilities:
+
+Student information management
+
+Teacher and staff management
+
+Classes, sections, and subjects
+
+Academic year management
+
+Nepali date (Bikram Sambat) and English date support
+
+Student attendance and teacher attendance
+
+Fee collection and accounting
+
+Examination and result management
+
+Mark sheets and report cards
+
+Student ID cards and certificates
+
+Parent and student portals
+
+Homework and assignments
+
+Timetable and class scheduling
+
+Notices and announcements
+
+Library management
+
+Inventory management
+
+Payroll management
+
+School expenses and income
+
+SMS, email, and notification integration
+
+Data storage and automatic synchronization with Google Sheets
+
+Printing and PDF/Excel exports
+
+Role-based access control
+
+Dashboard analytics and reports
+
+Backup and data recovery
+
+The system must support the educational structure and administrative requirements of schools in Nepal.
+
+Build the application using a modern, maintainable architecture.
+
+Preferred technologies:
+
+Frontend:
+
+React
+
+TypeScript
+
+Tailwind CSS
+
+Responsive component-based UI
+
+React Router
+
+Reusable form components
+
+Data tables with search, sorting, pagination, and filtering
+
+Backend:
+
+Node.js
+
+Express.js or an equivalent secure backend
+
+REST API architecture
+
+Server-side validation
+
+Centralized error handling
+
+Data storage:
+
+Google Sheets as the primary or configured external data store for school records.
+
+Google Sheets API for reading and writing data.
+
+Google Drive for document and backup storage when configured.
+
+A secure backend service to communicate with Google APIs.
+
+Use unique record IDs and reliable synchronization.
+
+Authentication:
+
+Secure login and logout
+
+Role-based permissions
+
+Password hashing
+
+Protected routes
+
+Session management
+
+Secure credential handling
+
+Important architecture rule:
+
+Never expose Google service-account credentials, private keys, access tokens, API secrets, or privileged Google API operations in frontend code.
+
+All privileged Google Sheets operations must go through the backend.
+
+Use environment variables for secrets and provide an example environment configuration without real credentials.
+
+If Google Sheets credentials are not configured, show a clear setup screen and a useful development mode. Never pretend that data has been saved to Google Sheets when it has not.
+
+If the selected Google AI Studio environment cannot host the backend directly, generate the frontend and backend as separate deployable components, with complete setup instructions.
+
+This is one of the most important requirements.
+
+All school records must automatically save to Google Sheets.
+
+Connect the application to a Google Spreadsheet through the Google Sheets API.
+
+Allow the administrator to configure:
+
+Spreadsheet ID
+
+Google service-account credentials on the backend
+
+Sheet names
+
+Data synchronization settings
+
+Connection status
+
+Last successful synchronization time
+
+Synchronization errors
+
+Retry settings
+
+Create separate worksheets for the following modules:
+
+SchoolSettings
+
+Users
+
+Students
+
+Guardians
+
+Teachers
+
+Staff
+
+Classes
+
+Sections
+
+Subjects
+
+AcademicYears
+
+StudentEnrollments
+
+StudentAttendance
+
+TeacherAttendance
+
+StaffAttendance
+
+FeeCategories
+
+FeeStructures
+
+StudentInvoices
+
+FeePayments
+
+Discounts
+
+Scholarships
+
+Exams
+
+ExamSchedules
+
+Marks
+
+Grades
+
+ReportCards
+
+Timetables
+
+Homework
+
+Assignments
+
+Notices
+
+LibraryBooks
+
+LibraryTransactions
+
+Inventory
+
+Suppliers
+
+Purchases
+
+Income
+
+Expenses
+
+Payroll
+
+LeaveRequests
+
+Certificates
+
+Transport
+
+Hostel
+
+Visitors
+
+AuditLogs
+
+Notifications
+
+DataSyncLogs
+
+For each worksheet:
+
+Create clear column headers.
+
+Use a unique ID for every record.
+
+Store createdAt and updatedAt timestamps.
+
+Use ISO 8601 timestamps for technical records.
+
+Store dates in a consistent, documented format.
+
+Validate data before saving.
+
+Prevent accidental duplicate records.
+
+Support creating, reading, updating, and deleting records according to permissions.
+
+Maintain relationships between students, classes, invoices, payments, and examination records.
+
+Support searching and filtering.
+
+Handle empty worksheets and missing columns gracefully.
+
+AUTOMATIC SAVE BEHAVIOR:
+
+Whenever an authorized user creates or updates a record:
+
+Validate the input.
+
+Save the change through the backend.
+
+Confirm the write operation.
+
+Update the interface.
+
+Display a clear success or failure message.
+
+Record the synchronization status.
+
+Retry recoverable failures safely.
+
+Do not display "Saved successfully" until the backend confirms the save.
+
+Use unique operation IDs or idempotency keys for retryable operations to reduce duplicate payments and duplicate records.
+
+For important financial transactions, use a transactional database or a reliable transaction-processing layer if necessary. Google Sheets does not provide full relational database transactions.
+
+If a save fails, preserve the user's entered data and offer a retry option.
+
+For updates, use record IDs rather than row numbers because rows can move.
+
+Implement safe concurrency handling so that simultaneous edits do not silently overwrite newer data.
+
+If offline operation is supported, clearly distinguish pending local changes from confirmed server-side saves. Synchronize pending changes when connectivity returns.
+
+IMPORTANT:
+Google Sheets API quotas, latency, and spreadsheet size limitations must be considered. Organize the data-access layer so that the storage system can later be upgraded to PostgreSQL or another database without rewriting the entire application.
+
+The application must fully support the Nepali calendar (Bikram Sambat / BS).
+
+Nepali date functionality is essential, not optional.
+
+Display Nepali dates throughout the application wherever a date is relevant.
+
+Examples of the required date formats:
+
+2083-07-09 BS
+
+२०८३-०७-०९ BS
+
+2026-10-25 AD
+
+Use a reliable Nepali calendar conversion library or a verified date-conversion service.
+
+Do not approximate Nepali dates by adding a fixed number of years or days to Gregorian dates.
+
+Required features:
+
+Nepali date picker.
+
+English date picker.
+
+BS-to-AD conversion.
+
+AD-to-BS conversion.
+
+Nepali year, month, and day selection.
+
+Nepali month names in Devanagari and English transliteration.
+
+Support for variable month lengths in the Nepali calendar.
+
+Validation of valid Nepali dates.
+
+Nepali date display in tables, forms, receipts, certificates, and reports.
+
+Date-range filtering using either calendar.
+
+Academic year configuration using Nepali dates.
+
+Admission dates using Nepali dates.
+
+Attendance dates using Nepali dates.
+
+Fee-payment dates using Nepali dates.
+
+Examination dates using Nepali dates.
+
+Report-card publication dates using Nepali dates.
+
+Certificate issue dates using Nepali dates.
+
+Financial reporting using configurable fiscal-year dates.
+
+Nepali calendar date selection on mobile devices.
+
+Printable documents containing Nepali dates.
+
+NEPALI MONTHS:
+
+बैशाख — Baisakh
+
+जेठ — Jestha
+
+असार — Ashadh
+
+साउन — Shrawan
+
+भदौ — Bhadra
+
+असोज — Ashwin
+
+कात्तिक — Kartik
+
+मंसिर — Mangsir
+
+पुस — Poush
+
+माघ — Magh
+
+फागुन — Falgun
+
+चैत — Chaitra
+
+Provide a configuration option to choose:
+
+Nepali date only
+
+English date only
+
+Both Nepali and English dates
+
+For dual-date mode, show the Nepali date prominently and the English date as a secondary value.
+
+Store dates consistently in the backend, preferably using an unambiguous Gregorian date representation for interoperable date calculations, and derive the BS display value through a tested conversion library.
+
+For date-only school records, avoid timezone-related off-by-one-day errors.
+
+Use Asia/Kathmandu as the default school timezone.
+
+Do not assume that every Bikram Sambat year has the same month lengths.
+
+Provide tests covering date conversions, month boundaries, year boundaries, invalid dates, leap-year behavior, and historical dates within the supported library's documented range.
+
+Provide a multilingual interface with:
+
+English
+
+नेपाली
+
+Allow the user to switch languages.
+
+Support Unicode Devanagari throughout the interface.
+
+Requirements:
+
+Nepali labels and navigation
+
+Nepali date display
+
+Nepali numerals where appropriate
+
+Configurable number formatting
+
+Nepali-compatible fonts
+
+Printable Nepali documents
+
+Localized validation messages
+
+Localized reports and receipts
+
+Use a font such as Noto Sans Devanagari for Nepali text when appropriate.
+
+Do not use images of text as a substitute for real interface text.
+
+Ensure that PDF generation correctly renders Devanagari characters.
+
+Implement secure authentication and role-based access control.
+
+Create the following roles:
+
+Super Administrator
+
+School Administrator
+
+Principal
+
+Accountant
+
+Teacher
+
+Receptionist
+
+Librarian
+
+Transport Manager
+
+Student
+
+Parent or Guardian
+
+Each role must have appropriate permissions.
+
+Examples:
+
+Administrator:
+
+Full access to authorized school modules
+
+Manage users and permissions
+
+Configure school settings
+
+Manage Google Sheets integration
+
+View system logs and reports
+
+Principal:
+
+View school-wide academic reports
+
+Monitor attendance and examination performance
+
+Review academic activities
+
+Accountant:
+
+Manage invoices and payments
+
+Record expenses and income
+
+Generate financial reports
+
+Manage authorized payroll operations
+
+Teacher:
+
+View assigned classes
+
+Record student attendance
+
+Enter marks for assigned subjects
+
+Manage homework
+
+View relevant student information
+
+Parent:
+
+View linked children's attendance
+
+View results and report cards
+
+View fee balances and receipts
+
+View school notices
+
+Student:
+
+View personal profile
+
+View timetable
+
+View homework
+
+View results
+
+View notices
+
+Implement server-side authorization for every protected operation.
+
+Never rely exclusively on hiding frontend buttons to enforce permissions.
+
+Users must not access another student's private information by changing a URL or API request.
+
+Do not allow parents or students to edit official academic or financial records.
+
+Create a modern dashboard with cards, charts, and activity summaries.
+
+Display:
+
+Total students
+
+Total teachers
+
+Total staff
+
+Total classes
+
+Students present today
+
+Students absent today
+
+Attendance percentage
+
+Total fees collected this month
+
+Outstanding fees
+
+Today's income
+
+Today's expenses
+
+Upcoming examinations
+
+Upcoming school events
+
+Recent admissions
+
+Recent payments
+
+Recent notices
+
+Recent activities
+
+Include filters for:
+
+Academic year
+
+Class
+
+Section
+
+Date range
+
+Month
+
+Nepali year
+
+All dashboard figures must be calculated from actual saved records, not hardcoded sample numbers.
+
+Use charts that are responsive, readable, and accessible.
+
+Show useful empty states when no data exists.
+
+Implement complete student CRUD functionality.
+
+Student fields:
+
+Unique student ID
+
+Admission number
+
+Student name in English
+
+Student name in Nepali
+
+Profile photograph
+
+Date of birth in BS
+
+Date of birth in AD
+
+Gender
+
+Blood group, if provided
+
+Permanent address
+
+Temporary address
+
+Province
+
+District
+
+Municipality or rural municipality
+
+Ward number
+
+Previous school
+
+Admission date
+
+Academic year
+
+Class
+
+Section
+
+Roll number
+
+Optional student email
+
+Optional student phone
+
+Parent or guardian details
+
+Emergency contact
+
+Student status
+
+Scholarship information
+
+Notes
+
+Features:
+
+Add students
+
+Edit student records
+
+View detailed profiles
+
+Archive withdrawn students
+
+Transfer students between classes
+
+Promote students to the next academic year
+
+Assign roll numbers
+
+Search by name, admission number, class, or guardian
+
+Filter by class, section, and status
+
+Import students from CSV or Excel
+
+Export student lists
+
+Print student profiles
+
+Generate student ID cards
+
+View attendance history
+
+View payment history
+
+View examination history
+
+Print student documents
+
+Generate unique admission numbers and student IDs.
+
+Warn about possible duplicate students without automatically merging unrelated records.
+
+Create a guardian management module.
+
+Fields:
+
+Guardian ID
+
+Guardian name
+
+Name in Nepali
+
+Relationship to student
+
+Phone number
+
+Email
+
+Address
+
+Occupation, if provided
+
+Emergency contact details
+
+Linked student IDs
+
+Portal access status
+
+Features:
+
+Support multiple guardians per student.
+
+Support multiple children per guardian.
+
+Allow guardians to view only their linked children.
+
+Generate guardian contact lists.
+
+Provide secure account linking.
+
+Avoid exposing sensitive guardian information to unauthorized users.
+
+Implement:
+
+Teacher registration
+
+Staff registration
+
+Employee ID generation
+
+Contact information
+
+Qualifications
+
+Subjects taught
+
+Assigned classes
+
+Employment details
+
+Joining date in BS and AD
+
+Salary information
+
+Attendance records
+
+Leave requests
+
+Leave approvals
+
+Payroll history
+
+Document uploads
+
+Staff status
+
+Search and filtering
+
+Printable employee profiles
+
+Provide separate permission controls for HR, salary, and payroll data.
+
+Implement:
+
+Class creation
+
+Section creation
+
+Subject creation
+
+Class-subject mapping
+
+Teacher-subject assignment
+
+Class teacher assignment
+
+Student enrollment
+
+Roll number management
+
+Academic year management
+
+Student promotion
+
+Class transfer
+
+Subject-specific student lists
+
+Allow configuration for the grades and classes used by the school, including nursery, kindergarten, and Grades 1–12 when applicable.
+
+Do not assume every school uses all these grades.
+
+Support configurable academic years and grading policies.
+
+Prevent duplicate student enrollment in the same class and section for the same academic year.
+
+Build a practical daily attendance module.
+
+Features:
+
+Select date using the Nepali calendar.
+
+Select academic year.
+
+Select class and section.
+
+Display the enrolled students.
+
+Mark Present, Absent, Late, or Leave.
+
+Support bulk attendance.
+
+Allow authorized corrections.
+
+Save attendance automatically.
+
+Show attendance summaries.
+
+Generate daily attendance sheets.
+
+Generate monthly attendance reports.
+
+Generate individual student attendance reports.
+
+Calculate attendance percentages.
+
+Filter by class, section, student, and date.
+
+Export reports to PDF and Excel.
+
+Show students with low attendance.
+
+Prevent duplicate attendance records for the same student and attendance session.
+
+If attendance is edited after submission, record the change in the audit log.
+
+Allow configurable morning and afternoon sessions if the school requires them.
+
+Features:
+
+Daily attendance
+
+Present, absent, late, and leave statuses
+
+Nepali date selection
+
+Monthly summaries
+
+Leave adjustments
+
+Attendance reports
+
+Authorized corrections
+
+Payroll integration where configured
+
+Build a complete fee collection module.
+
+Support configurable fee categories, such as:
+
+Admission fee
+
+Monthly tuition fee
+
+Annual fee
+
+Examination fee
+
+Computer fee
+
+Library fee
+
+Transportation fee
+
+Hostel fee
+
+Sports fee
+
+Other configurable fees
+
+Features:
+
+Configure fee structures by class and academic year.
+
+Assign fees to students.
+
+Generate invoices.
+
+Generate recurring monthly invoices.
+
+Record partial payments.
+
+Record full payments.
+
+Calculate outstanding balances.
+
+Apply authorized discounts.
+
+Manage scholarships.
+
+Record payment methods.
+
+Print fee receipts.
+
+Reprint historical receipts.
+
+View student payment histories.
+
+Generate class-wise fee reports.
+
+Generate monthly collection reports.
+
+Generate outstanding fee reports.
+
+Track overdue invoices.
+
+Manage payment reversals with authorization.
+
+Support configurable invoice numbering.
+
+Payment methods may include:
+
+Cash
+
+Bank transfer
+
+Cheque
+
+Mobile wallet
+
+QR payment
+
+Other configured methods
+
+Do not claim a digital payment succeeded unless the payment gateway or authorized operator confirms it.
+
+For cash payments, require authorized user confirmation.
+
+Every payment must have a unique transaction ID and receipt number.
+
+Do not delete confirmed financial transactions casually. Use reversal or adjustment records with reasons and audit history.
+
+Make sure that:
+
+Total invoice amount - discounts - payments + applicable adjustments = outstanding balance.
+
+Implement automated calculations and test them.
+
+Create a basic school accounting module.
+
+Features:
+
+Income records
+
+Expense records
+
+Expense categories
+
+Payment vouchers
+
+Receipt vouchers
+
+Supplier management
+
+Purchase records
+
+Cashbook
+
+Daily collection report
+
+Monthly income and expense report
+
+Fee collection summaries
+
+Outstanding balance report
+
+Printable financial statements
+
+Each financial record should include:
+
+Transaction ID
+
+Transaction date
+
+Nepali date
+
+English date
+
+Category
+
+Description
+
+Amount
+
+Payment method
+
+Reference number
+
+Entered by
+
+Created timestamp
+
+Updated timestamp
+
+Use decimal-safe monetary calculations.
+
+Configure the default currency as Nepalese Rupees (NPR / रू).
+
+Never use floating-point arithmetic naively for financial totals.
+
+Separate income, expenses, invoices, payments, and accounting adjustments.
+
+Provide reconciliation reports so administrators can compare payment records with collected amounts.
+
+Clearly identify this module as a school accounting tool, not a substitute for professional accounting or statutory tax advice.
+
+Implement an examination management module.
+
+Features:
+
+Create examinations
+
+Configure academic year
+
+Configure class and section
+
+Assign subjects
+
+Schedule examinations
+
+Set full marks
+
+Set pass marks
+
+Enter marks
+
+Edit marks with permission
+
+Validate marks against configured limits
+
+Calculate totals
+
+Calculate percentages
+
+Calculate grades
+
+Calculate GPA when the configured grading system supports it
+
+Generate rankings if enabled by school policy
+
+Generate mark sheets
+
+Generate report cards
+
+Print report cards
+
+Export results
+
+View subject-wise performance
+
+View class-wise performance
+
+Generate student performance histories
+
+Allow configurable grading systems.
+
+Do not hardcode one grading policy for all schools.
+
+The system must support the school's chosen grading policy and any applicable curriculum requirements.
+
+Prevent duplicate marks for the same student, examination, and subject.
+
+Keep an audit trail of marks changes.
+
+Allow authorized staff to publish or unpublish results.
+
+Unpublished results must not be visible in parent and student portals.
+
+Generate professional printable documents.
+
+Documents include:
+
+Student report cards
+
+Examination mark sheets
+
+Character certificates
+
+Transfer certificates
+
+Bonafide certificates
+
+Admission letters
+
+Fee receipts
+
+Student ID cards
+
+Teacher ID cards
+
+Attendance reports
+
+Fee statements
+
+Payment receipts
+
+Salary slips
+
+Document requirements:
+
+School logo
+
+School name
+
+School address
+
+Contact details
+
+Student photograph when appropriate
+
+Student name in English and Nepali
+
+Admission number
+
+Class and section
+
+Roll number
+
+Nepali date
+
+English date when enabled
+
+Authorized signatures
+
+Official school seal area
+
+Printable A4 layouts where appropriate
+
+Allow administrators to customize document templates.
+
+Use print-friendly layouts.
+
+Provide PDF export with correct Nepali Unicode font embedding.
+
+Do not use browser printing as the only PDF-generation strategy if the resulting PDFs fail to render Nepali text correctly.
+
+Implement:
+
+Class timetable
+
+Teacher timetable
+
+Subject timetable
+
+Period management
+
+Room allocation
+
+Break scheduling
+
+Teacher availability
+
+Conflict detection
+
+Printable weekly timetables
+
+Prevent assigning the same teacher or room to conflicting periods.
+
+Allow configurable school days and period times.
+
+Features:
+
+Create homework
+
+Assign class and section
+
+Select subject
+
+Set due date using BS or AD
+
+Add instructions
+
+Attach supporting files
+
+Track submission status
+
+Record marks or feedback
+
+Notify students and parents
+
+View overdue assignments
+
+Only authorized teachers should manage homework for their assigned classes or subjects.
+
+Implement:
+
+School-wide notices
+
+Class-specific notices
+
+Parent announcements
+
+Examination notices
+
+Holiday notices
+
+Event announcements
+
+Notice publication dates
+
+Nepali date display
+
+Optional attachments
+
+Read-status tracking
+
+Provide a configurable Nepali school calendar with holidays, examinations, events, and school activities.
+
+Do not assume an official holiday calendar without verifying it.
+
+Features:
+
+Book catalog
+
+ISBN
+
+Book title
+
+Author
+
+Publisher
+
+Category
+
+Accession number
+
+Total copies
+
+Available copies
+
+Borrower information
+
+Issue date
+
+Due date
+
+Return date
+
+Overdue tracking
+
+Configurable late fees
+
+Search and filtering
+
+Printable library reports
+
+Use unique accession numbers and prevent issuing unavailable copies.
+
+Implement:
+
+Inventory items
+
+Item categories
+
+Stock quantity
+
+Unit of measurement
+
+Suppliers
+
+Purchase orders
+
+Stock receipts
+
+Stock issues
+
+Damaged items
+
+Low-stock alerts
+
+Stock movement history
+
+Inventory reports
+
+Maintain a history of stock changes.
+
+Prevent invalid stock deductions.
+
+Implement configurable payroll features:
+
+Employee salary structure
+
+Monthly payroll
+
+Allowances
+
+Deductions
+
+Leave records
+
+Salary adjustments
+
+Payroll approval
+
+Salary slips
+
+Payroll history
+
+Payroll summaries
+
+Protect salary records with strict permissions.
+
+Do not assume tax, provident fund, social security, or other statutory deductions. Make relevant rules configurable and require verification before applying them.
+
+Prevent duplicate payroll processing for the same employee and payroll period.
+
+Transport features:
+
+Vehicles
+
+Vehicle registration numbers
+
+Drivers
+
+Routes
+
+Stops
+
+Assigned students
+
+Transportation fees
+
+Route-wise reports
+
+Hostel features, when applicable:
+
+Hostel buildings
+
+Rooms
+
+Bed allocation
+
+Student assignments
+
+Hostel fees
+
+Visitor records
+
+Hostel attendance
+
+Occupancy reports
+
+These modules should be optional and configurable.
+
+Create an extensible notification system.
+
+Support:
+
+In-app notifications
+
+Fee reminders
+
+Attendance alerts
+
+Examination announcements
+
+Homework reminders
+
+School notices
+
+Payment confirmations
+
+Prepare integrations for:
+
+SMS gateways
+
+Email services
+
+WhatsApp Business API, if configured
+
+Do not claim that an external message has been sent unless the provider confirms success.
+
+Do not hardcode API keys.
+
+Track notification status, delivery errors, and retry attempts.
+
+Allow administrators to configure message templates.
+
+Provide global search for authorized records.
+
+Support:
+
+Student search
+
+Teacher search
+
+Guardian search
+
+Admission number search
+
+Invoice search
+
+Receipt search
+
+Class and section filtering
+
+Date-range filtering
+
+Nepali year filtering
+
+Academic-year filtering
+
+Reports must include:
+
+Student lists
+
+Admission reports
+
+Attendance reports
+
+Fee collection reports
+
+Outstanding fee reports
+
+Examination results
+
+Student performance reports
+
+Staff attendance reports
+
+Payroll reports
+
+Income and expense reports
+
+Library reports
+
+Inventory reports
+
+Export formats:
+
+PDF
+
+CSV
+
+Excel-compatible XLSX
+
+Support printing selected records and filtered reports.
+
+Ensure exports use the same filters and authorization rules as the displayed data.
+
+Create a professional, modern school administration interface.
+
+Design principles:
+
+Clean dashboard
+
+Professional educational branding
+
+Responsive sidebar
+
+Top navigation bar
+
+Breadcrumb navigation
+
+Cards and data tables
+
+Consistent buttons
+
+Accessible forms
+
+Searchable dropdowns
+
+Confirmation dialogs
+
+Toast notifications
+
+Loading indicators
+
+Error messages
+
+Empty states
+
+Responsive charts
+
+Mobile-friendly navigation
+
+Use a professional color scheme suitable for a school.
+
+Support desktop, tablet, and mobile devices.
+
+Recommended layout:
+
+Sidebar:
+
+Dashboard
+
+Students
+
+Guardians
+
+Teachers
+
+Staff
+
+Classes
+
+Attendance
+
+Fees
+
+Accounting
+
+Examinations
+
+Results
+
+Timetable
+
+Homework
+
+Notices
+
+Library
+
+Inventory
+
+Payroll
+
+Transport
+
+Hostel
+
+Reports
+
+Settings
+
+Hide modules from users who do not have permission to access them.
+
+Use reusable components rather than building every page independently.
+
+Use accessible color contrast, keyboard navigation, clear form labels, and appropriate focus states.
+
+Create a configurable settings panel.
+
+Settings include:
+
+School name
+
+School name in Nepali
+
+Logo
+
+Address
+
+Province
+
+District
+
+Municipality
+
+Ward
+
+Phone
+
+Email
+
+Website
+
+Principal name
+
+Academic year
+
+Current term
+
+Default language
+
+Date display preferences
+
+Nepali calendar settings
+
+Currency
+
+Grading system
+
+Attendance rules
+
+Fee categories
+
+Receipt numbering
+
+Invoice numbering
+
+School opening hours
+
+Class periods
+
+Holiday calendar
+
+User permissions
+
+Google Sheets connection
+
+Backup configuration
+
+Provide an initial setup wizard so the administrator can configure the school before using the system.
+
+Do not assume a particular school's name, logo, grading system, fee structure, or academic year.
+
+Implement:
+
+Secure authentication
+
+Server-side authorization
+
+Input validation
+
+Output encoding
+
+Protection against common web vulnerabilities
+
+Rate limiting
+
+Secure session handling
+
+CSRF protection where applicable
+
+Secure password reset
+
+Environment-based secrets
+
+Restricted file uploads
+
+Audit logging
+
+Backup procedures
+
+Audit log events should include:
+
+Login attempts
+
+User creation
+
+Permission changes
+
+Student record changes
+
+Attendance changes
+
+Mark changes
+
+Invoice creation
+
+Payment recording
+
+Payment reversal
+
+Financial adjustments
+
+Settings changes
+
+Google Sheets synchronization errors
+
+For audit events, record:
+
+Event ID
+
+User ID
+
+Action
+
+Affected record ID
+
+Timestamp
+
+Relevant change summary
+
+Do not expose passwords, authentication tokens, or private keys in logs.
+
+Protect student, parent, staff, and financial information.
+
+Restrict access to sensitive records.
+
+Avoid storing unnecessary sensitive information.
+
+Provide documented backup and recovery procedures.
+
+IMPORTANT:
+Google Sheets is not a complete security or transactional database. Do not claim that it alone provides enterprise-grade transactional integrity, immutable audit history, or comprehensive disaster recovery.
+
+For production deployments with substantial data, concurrent users, or sensitive financial operations, support PostgreSQL as the primary database and Google Sheets as a synchronized reporting/export destination.
+
+Provide a complete setup guide for administrators.
+
+The guide must explain:
+
+Create or select a Google Cloud project.
+
+Enable the Google Sheets API.
+
+Create a service account.
+
+Create the required credentials.
+
+Store the credentials securely in the backend environment.
+
+Create a Google Spreadsheet.
+
+Share the spreadsheet with the service-account email with the necessary permissions.
+
+Copy the spreadsheet ID.
+
+Configure the spreadsheet ID in the backend.
+
+Run a connection test.
+
+Create the required worksheets and headers.
+
+Test reading and writing records.
+
+Verify automatic synchronization.
+
+Troubleshoot common permission and quota errors.
+
+Do not ask the user to expose private credentials in frontend code or commit them to source control.
+
+Provide an example environment file with placeholder values only.
+
+Example:
+
+GOOGLE_SHEETS_SPREADSHEET_ID=your_spreadsheet_id
+GOOGLE_SERVICE_ACCOUNT_EMAIL=your_service_account_email
+GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY=your_private_key
+PORT=5000
+APP_TIMEZONE=Asia/Kathmandu
+
+Use an appropriate secure credential-loading method in production. Explain any required newline handling for private keys.
+
+Never display the private key in the application interface.
+
+Build a clean storage abstraction layer.
+
+For example:
+
+StudentRepository
+
+GuardianRepository
+
+TeacherRepository
+
+AttendanceRepository
+
+FeeRepository
+
+PaymentRepository
+
+ExaminationRepository
+
+SettingsRepository
+
+GoogleSheetsRepository
+
+The application business logic should not directly depend on Google Sheets row positions or worksheet implementation details.
+
+Define a consistent interface for:
+
+create
+
+getById
+
+getAll
+
+update
+
+archive or delete when permitted
+
+search
+
+filter
+
+paginate
+
+Implement data validation, unique constraints where supported, and appropriate relationship checks.
+
+For Google Sheets, implement application-level checks for duplicate IDs and duplicate business records.
+
+Clearly document which guarantees are limited by the spreadsheet backend.
+
+Do not treat a spreadsheet row number as a permanent record ID.
+
+Implement:
+
+Pagination
+
+Search and filtering
+
+Efficient API requests
+
+Request batching where supported
+
+Caching for suitable read-only data
+
+Loading states
+
+Retry logic
+
+API error handling
+
+Request timeouts
+
+Input validation
+
+Error monitoring hooks
+
+Connection status indicators
+
+Do not load every worksheet and every record into the browser unnecessarily.
+
+Use pagination or server-side filtering for large datasets.
+
+Use batch reads and writes where appropriate.
+
+Prevent retry logic from creating duplicate financial transactions.
+
+If Google Sheets becomes unavailable, show a clear error and preserve unsaved form data.
+
+Do not silently discard changes.
+
+Create automated tests for critical functionality.
+
+Include tests for:
+
+Login and authorization
+
+Student creation and editing
+
+Duplicate student prevention
+
+Student enrollment
+
+Nepali date conversion
+
+Nepali date validation
+
+Date boundaries
+
+Attendance calculations
+
+Duplicate attendance prevention
+
+Fee calculations
+
+Partial payments
+
+Outstanding balances
+
+Payment reversals
+
+Examination marks validation
+
+Grade calculations
+
+Report generation
+
+Google Sheets integration
+
+API failures
+
+Synchronization retries
+
+Concurrent updates
+
+Unauthorized access
+
+Data export
+
+Use mock Google Sheets services for automated tests and provide integration tests that can run with explicitly configured test credentials.
+
+Do not use real student or financial information in test fixtures.
+
+Generate a complete project with:
+
+Full frontend source code.
+
+Full backend source code.
+
+Responsive user interface.
+
+Authentication system.
+
+Role-based permissions.
+
+Google Sheets API integration.
+
+Google Sheets worksheet initialization.
+
+Nepali date conversion implementation.
+
+English and Nepali language support.
+
+Student and teacher management.
+
+Attendance management.
+
+Fee management.
+
+Accounting features.
+
+Examination and result management.
+
+Report cards and certificates.
+
+Reports and exports.
+
+School settings.
+
+Error handling.
+
+Automated tests.
+
+README documentation.
+
+Google Sheets setup guide.
+
+Deployment instructions.
+
+Environment configuration example.
+
+Sample data for development only.
+
+Production configuration guidance.
+
+Provide a clear project structure.
+
+Example:
+
+school-management-system/
+frontend/
+src/
+components/
+pages/
+layouts/
+hooks/
+services/
+utils/
+i18n/
+types/
+backend/
+src/
+routes/
+controllers/
+services/
+repositories/
+middleware/
+validators/
+integrations/
+utils/
+tests/
+docs/
+.env.example
+README.md
+
+Adjust this structure as necessary for the selected framework.
+
+Include installation commands, development commands, testing commands, and production build commands.
+
+Work in the following stages.
+
+STAGE 1: ARCHITECTURE
+
+Inspect the available development environment.
+
+Choose a practical architecture.
+
+Create the project structure.
+
+Define the data model.
+
+Define API endpoints.
+
+Define the Google Sheets schema.
+
+Select and verify the Nepali date library.
+
+Identify security requirements.
+
+STAGE 2: CORE APPLICATION
+
+Implement the application layout.
+
+Implement authentication.
+
+Implement authorization.
+
+Implement school settings.
+
+Implement Google Sheets integration.
+
+Implement the storage abstraction.
+
+Implement Nepali date handling.
+
+STAGE 3: ESSENTIAL SCHOOL MODULES
+
+Student management
+
+Guardian management
+
+Teacher and staff management
+
+Class and section management
+
+Attendance
+
+Fees and payments
+
+Examination and results
+
+STAGE 4: ADDITIONAL MODULES
+
+Accounting
+
+Report cards
+
+Certificates
+
+Timetables
+
+Homework
+
+Notices
+
+Library
+
+Inventory
+
+Payroll
+
+Transport
+
+Hostel
+
+STAGE 5: REPORTING AND QUALITY
+
+Implement dashboards.
+
+Implement exports.
+
+Implement printing.
+
+Test all major workflows.
+
+Validate security.
+
+Test Google Sheets integration.
+
+Test Nepali calendar conversions.
+
+Fix runtime and build errors.
+
+STAGE 6: DEPLOYMENT
+
+Provide complete installation instructions.
+
+Configure production environment variables.
+
+Document hosting requirements.
+
+Verify backend connectivity.
+
+Verify Google Sheets permissions.
+
+Verify data persistence.
+
+Verify access controls.
+
+Provide a production-readiness checklist.
+
+Follow these rules throughout implementation:
+
+Do not create a static mockup instead of a functioning application.
+
+Do not use hardcoded dashboard statistics.
+
+Do not pretend that Google Sheets is connected without testing it.
+
+Do not claim that data has been saved unless the backend confirms it.
+
+Do not use approximate Nepali date conversions.
+
+Do not hardcode school-specific fee or grading rules.
+
+Do not expose private credentials.
+
+Do not implement authorization only in the frontend.
+
+Do not create buttons that have no working action.
+
+Do not delete confirmed financial transactions without an authorized adjustment or reversal process.
+
+Do not lose user input when an API request fails.
+
+Do not claim the system is production-ready without documenting unimplemented features, limitations, and required configuration.
+
+Do not generate fake API success responses for integrations that are not configured.
+
+Do not replace real backend operations with browser localStorage when the feature requires persistent Google Sheets storage.
+
+Do not leave critical features as TODO comments while claiming they are implemented.
+
+Do not sacrifice security or data integrity to make the interface look complete.
+
+If the development environment has limitations, clearly explain them and provide the most complete deployable implementation possible.
+
+The system will be considered functional only when:
+
+An administrator can configure the school.
+
+An authorized user can log in.
+
+Users can access only their permitted modules.
+
+An administrator can create, edit, search, and view students.
+
+Student records persist after refreshing the browser.
+
+Student records are written to the configured Google Spreadsheet.
+
+Changes are reflected in the interface after a confirmed save.
+
+Attendance records can be saved and reported.
+
+Fees and payments are calculated correctly.
+
+Receipts can be generated.
+
+Examination marks can be entered and validated.
+
+Report cards can be generated.
+
+Nepali dates convert correctly to and from Gregorian dates within the supported range.
+
+Nepali text displays correctly.
+
+Reports can be filtered and exported.
+
+API errors are handled without silently losing data.
+
+Unauthorized users cannot access protected information.
+
+The application builds successfully.
+
+The installation and deployment documentation works.
+
+Automated tests cover the critical workflows.
+
+Begin by inspecting the capabilities and limitations of the current Google AI Studio environment.
+
+Then:
+
+Explain the chosen architecture briefly.
+
+Create the complete application structure.
+
+Implement the core application rather than merely describing it.
+
+Implement the Google Sheets connection and real data persistence.
+
+Implement accurate Nepali calendar support.
+
+Build the essential school modules.
+
+Test the major workflows.
+
+Provide clear deployment and configuration instructions.
+
+If the environment supports multi-file project generation, create separate, well-organized source files.
+
+If it supports terminal commands, use them to install dependencies, run tests, and verify the build.
+
+If it supports previewing the application, run it and fix errors.
+
+If the complete application cannot fit into one generation, divide the work into clearly defined implementation stages and continue from the existing codebase. Do not replace previous working code with a new incomplete scaffold.
+
+At the end of each stage, report:
+
+What has been implemented
+
+What has been tested
+
+What remains incomplete
+
+What configuration is required
+
+How to run the application
+
+The final goal is a real, extensible, secure, web-based school management system for Nepal with accurate Bikram Sambat dates and reliable Google Sheets integration.
